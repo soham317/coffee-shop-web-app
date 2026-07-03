@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Coffee ☕</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <div class="container">
+      <div class="navbar">
+        <!-- LOGO -->
+        <div class="logo">
+          <img src="public/images/ChatGPT Image Apr 25, 2026, 05_07_35 PM.png" alt="" />
+
+          <h1>Awaken</h1>
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <!-- NAV LINKS -->
+        <div class="nav">
+          <a href="#" class="active">Home</a>
+          <a href="#" id="menu-btn">Menu</a>
+          <a href="#" id="cart-btn"> Cart🛒 <span class="cartValue">0</span> </a>
+          <a href="#" class="wishlist-icon"> wishlist❤️<span class="wishlist-count">0</span></a>
+          <a href="#" id="about-btn">About</a>
+        </div>
+
+        <!-- SIGNUP BUTTON -->
+        <div class="navbuttons">
+          <div class="signup">
+            <a href="#" id="openAuth"> Login / SignUp </a>
+          </div>
+          <button class="btn" id="logoutBtn">
+            <a href="#">Logout</a>
+          </button>
+        </div>
+      </div>
+
+      <section class="hero-section">
+        <div class="hero-container">
+          <!-- BADGE -->
+          <div class="premium-badge">
+            <i class="fa-solid fa-mug-hot"></i>
+            Premium Coffee Since 2024
+          </div>
+
+          <!-- HERO TITLE -->
+          <h1 class="hero-title">
+            Awaken Your Day With
+            <span>Premium Coffee</span>
+          </h1>
+
+          <!-- DESCRIPTION -->
+          <p class="hero-description">
+            Handcrafted flavors, rich aroma, and the perfect brew to energize
+            your mornings.
+          </p>
+
+          <!-- HERO BUTTONS -->
+          <div class="hero-buttons">
+            <button class="order-btn" onclick="goToProducts()">
+              Order Now
+            </button>
+
+            <button class="menu-btn open-menu">Explore Menu</button>
+          </div>
+
+          <!-- STATS -->
+          <div class="stats">
+            <div class="stat">
+              <h2 data-target="250">+250</h2>
+              <p>Our Products</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat">
+              <h2 data-target="10000">+10k</h2>
+              <p>Total Sales</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat">
+              <h2 data-target="5000">+5k</h2>
+              <p>Customers</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- HOME SECTION -->
+  <!-- ========================= -->
+
+  <section id="home-section">
+    <!-- ========================= -->
+    <!-- LEARN MORE SECTION -->
+    <!-- ========================= -->
+
+    <div class="learn-more">
+      <section class="section">
+        <div class="section-2">
+          <h1>Discover the best Coffee</h1>
+
+          <p>
+            Awaken is a coffee shop that provides you with quality coffee that
+            boost your productivity and helps build your mood. having a cup of
+            coffee is good, but having a cup of real coffee is greater. there
+            is no doubt that you will enjoy this coffee more than others you
+            have ever tested.
+          </p>
+
+          <button class="btn btnn" id="learnMoreBtn">
+            <a href="#">Learn More</a>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================= -->
+    <!-- PRODUCT SECTION -->
+    <!-- ========================= -->
+
+    <div class="section-3">
+      <div class="div-one">
+        <h1 class="heading">Enjoy a new blend of coffee Style</h1>
+
+        <p class="para">
+          Explore all flavours of coffee with us. there is always a new cup
+          worth experiencing
+        </p>
+      </div>
+
+      <!-- PRODUCT CONTAINER -->
+
+      <section class="containerr" id="products">
+        <div id="productContainer">
+          <!-- yahape products ayenge pure -->
+        </div>
+      </section>
+      <div class="all-products-btn-wrapper">
+        <button class="all-products-btn open-menu btn" id="viewAllProducts">
+          <a href="">View All Products</a>
+        </button>
+      </div>
+      <!-- PRODUCT TEMPLATE -->
+
+      <template id="productTemplate">
+        <div class="cards" id="cardValue">
+          <article class="card">
+            <div class="top-section">
+              <div class="badge"></div>
+
+              <div class="wishlist">♡</div>
+
+              <img class="productImage" src="" alt="coffee" />
+            </div>
+
+            <div class="bottom">
+              <h1 class="productName"></h1>
+
+              <p class="productDescription"></p>
+
+              <!-- PRICE ROW -->
+
+              <div class="price-row">
+                <span class="productActualPrice"></span>
+
+                <span class="productPrice"></span>
+
+                <span class="category"></span>
+              </div>
+              <!-- <BUTTONS -->
+
+              <div class="buttons">
+                <button class="add-to-cart-button">
+                  <i class="fa-solid fa-cart-arrow-down"></i>
+
+                  Add to Cart
+                </button>
+                <div class="stockElement">
+                  <button class="cartDecrement">-</button>
+
+                  <span class="productQuantity"> 1 </span>
+
+                  <button class="cartIncrement">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </template>
+    </div>
+
+    <!-- ========================= -->
+    <!-- WHY CHOOSE US -->
+    <!-- ========================= -->
+
+    <div class="section-3">
+      <h1 class="heading">Why are we different ?</h1>
+
+      <p class="para">we don't just make your coffee,we make your day!</p>
+
+      <div class="qualities">
+        <i class="fa-solid fa-caret-left"></i>
+
+        <div class="line"></div>
+
+        <!-- QUALITY 1 -->
+
+        <div class="quality">
+          <img src="/beans.png" alt="" />
+
+          <h2 class="h2">Supreme Beans</h2>
+
+          <p class="p">Beans that provides great taste</p>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- QUALITY 2 -->
+
+        <div class="quality">
+          <img src="/star.png" alt="" />
+
+          <h2 class="h2">High Quality</h2>
+
+          <p class="p">We provide the highest quality</p>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- QUALITY 3 -->
+
+        <div class="quality">
+          <img src="/cup.png" alt="" />
+
+          <h2 class="h2">Extraordinary Taste</h2>
+
+          <p class="p">Coffee like you have never tested</p>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- QUALITY 4 -->
+
+        <div class="quality">
+          <img src="/price.png" alt="" />
+
+          <h2 class="h2">Affordable Prices</h2>
+
+          <p class="p">Our coffee prices are easy to afford</p>
+        </div>
+
+        <div class="line"></div>
+
+        <i class="fa-solid fa-caret-right"></i>
+      </div>
+
+      <p class="para">
+        Great Ideas start with great coffee, Lets help you achieve that
+      </p>
+
+      <h1>Get started today.</h1>
+
+      <button class="btn">
+        <a href="#">Join us</a>
+      </button>
+    </div>
+
+    <!-- ========================= -->
+    <!-- OFFER SECTION -->
+    <!-- ========================= -->
+
+    <div class="section-4">
+      <!-- LEFT -->
+
+      <div class="left-div">
+        <h1 class="heading">Get a chance to have an Amazing morning</h1>
+
+        <p class="para">
+          We are giving you a one time opportunity to experience a better life
+          with coffee.
+        </p>
+
+        <button class="btn" id="orderNowBtn">
+          <a href="#">Order Now</a>
+        </button>
+
+        <!-- TIMER -->
+
+        <div class="timer">
+          <h3>Time Remaining</h3>
+
+          <div class="time-box">
+            <div>
+              <span id="hours"></span>
+              <p>Hour</p>
+            </div>
+
+            <div>:</div>
+
+            <div>
+              <span id="minutes"></span>
+              <p>Min</p>
+            </div>
+
+            <div>:</div>
+
+            <div>
+              <span id="seconds">00</span>
+              <p>Sec</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="right-div">
+        <img src="/cupp.png" alt="" />
+      </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- TESTIMONIAL SECTION -->
+    <!-- ========================= -->
+
+    <div class="section-5">
+      <div class="testimonial-section">
+        <h1 class="heading">Our Coffee Perfection Feedback</h1>
+
+        <p class="para">Our customers has amazing things to say about us</p>
+
+        <!-- IMAGE CIRCLE -->
+
+        <div class="circle-layout">
+          <img class="small" id="img1" />
+          <img class="small" id="img2" />
+          <img class="small" id="img3" />
+          <img class="small" id="img4" />
+          <img class="small" id="img5" />
+          <img class="small" id="img6" />
+
+          <!-- CENTER IMAGE -->
+
+          <div class="center-img">
+            <img id="mainImg" />
+          </div>
+        </div>
+
+        <!-- REVIEW -->
+
+        <p class="review" id="text"></p>
+
+        <h2 id="name"></h2>
+
+        <span class="role" id="role"></span>
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+          <button id="prev">⬅</button>
+
+          <div class="dots" id="dots"></div>
+
+          <button id="next">➡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- CONTACT SECTION -->
+    <!-- ========================= -->
+
+    <div class="contactnow">
+      <div class="contact-content">
+        <h2>LET'S TALK</h2>
+
+        <h1 class="heading">Want to reserve a table?</h1>
+      </div>
+
+      <div class="contact-btn">
+        <button class="btn">
+          <a href="#" id="openContact" class="contact-btn"> Contact Now </a>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- SUBSCRIBE SECTION -->
+    <!-- ========================= -->
+
+    <div class="section-6">
+      <div class="section-6-div">
+        <h1 class="heading">Subscribe to get the latest news</h1>
+
+        <p class="para">
+          Dont miss out on our latest news, updates,tips and special offers
+        </p>
+
+        <div class="email-part">
+          <input class="email" type="text" placeholder="Enter your email" />
+
+          <button class="btn">
+            <a href="#">Subscribe</a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- CART SECTION -->
+  <!-- ========================= -->
+
+  <section id="cart-section" style="display: none">
+    <!-- CART NAVBAR -->
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <img src="public/images/ChatGPT Image Apr 25, 2026, 05_07_35 PM.png" alt="" />
+          <h1>Awaken</h1>
+        </div>
+        <div class="nav">
+          <a href="#" class="back-home">Home</a>
+          <a href="#" class="open-menu">Menu</a>
+          <a href="#" class="open-cart active">Cart🛒 <span class="cartValue">0</span> </a>
+          <a href="#" class="open-about">About</a>
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="navbuttons">
+          <div class="signup">
+            <a href="#" id="openAuth"> Login / SignUp </a>
+          </div>
+          <button class="btn" id="logoutBtn">
+            <a href="#">Logout</a>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="addToCartElement">
+      <div class="container">
+        <section>
+          <div id="productCartContainer"></div>
+        </section>
+
+        <section class="productCartTotalElem">
+          <div class="productCartTotalElement">
+            <p>Selected Offer Summary</p>
+            <div class="productOrderTotal">
+              <div>
+                <p>Sub-Total:</p>
+                <p class="productSubTotal">0</p>
+              </div>
+              <div>
+                <p>Tax:</p>
+                <p class="productTax">50></p>
+              </div>
+              <hr />
+              <div>
+                <p>Final Total:</p>
+                <p class="productFinalTotal">0</p>
+              </div>
+              <button class="checkout-btn" onclick="goToCheckout()">
+                Proceed To Checkout
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <template id="productCartTemplate">
+      <div class="cards cartCards" id="cardValue">
+        <article class="information card">
+          <div>
+            <span class="badge"></span>
+          </div>
+
+          <div class="imageContainer">
+            <img class="productImage" src="" alt="" />
+          </div>
+
+          <h2 class="productName"></h2>
+
+          <p class="productPrice"></p>
+
+          <div class="stockkElement">
+            <div class="stockElement">
+              <button class="cartIncrement">+</button>
+              <p class="productQuantity" data-quantity="1">{quantity}</p>
+              <button class="cartDecrement">-</button>
+            </div>  
+            <button class="add-to-cart-button remove-to-cart-button">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </template>
+  </section>
+
+  <!-- ========================= -->
+  <!-- MENU SECTION -->
+  <!-- ========================= -->
+
+  <section id="menu-section" style="display: none">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <img src="public/images/ChatGPT Image Apr 25, 2026, 05_07_35 PM.png" alt="" />
+          <h1>Awaken</h1>
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="nav">
+          <a href="#" class="back-home">Home</a>
+          <a href="#" class="open-menu active">Menu</a>
+          <a href="#" class="open-cart ">Cart 🛒 <span class="cartValue">0</span></a>
+          <a href="#" class="open-about">About</a>
+        </div>
+
+        <div class="navbuttons">
+          <div class="signup">
+            <a href="#" id="openAuth"> Login / SignUp </a>
+          </div>
+          <button class="btn" id="logoutBtn">
+            <a href="#">Logout</a>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="menu-header">
+        <h2 class="heading">Our Coffee Collection</h2>
+        <p class="para">
+          Choose your favorite coffee and awaken your senses.
+        </p>
+      </div>
+      <div class="menu-function">
+        <div class="menu-controls">
+          <input type="text" id="searchInput" placeholder="Search Coffee..." />
+        </div>
+        <select id="sort-products">
+          <option value="default">Sort By</option>
+          <option value="lowToHigh">Price: Low to High</option>
+          <option value="highToLow">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="filter-container">
+        <button class="filter-btn" data-category="all">All</button>
+        <button class="filter-btn" data-category="Espresso">Espresso</button>
+        <button class="filter-btn" data-category="Milk Coffee">
+          Milk Coffee
+        </button>
+        <button class="filter-btn" data-category="Cold Coffee">
+          Cold Coffee
+        </button>
+        <button class="filter-btn" data-category="Dessert Coffee">
+          Dessert Coffee
+        </button>
+      </div>
+      <div id="menuProductContainer" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- ABOUT SECTION -->
+  <!-- ========================= -->
+
+  <section id="about-section" style="display: none">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <img src="/images/ChatGPT Image Apr 25, 2026, 05_07_35 PM.png" alt="" />
+          <h1>Awaken</h1>
+        </div>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="nav">
+          <a href="#" class="back-home">Home</a>
+          <a href="#" class="open-menu">Menu</a>
+          <a href="#" class="open-cart">Cart 🛒 <span class="cartValue">0</span></a>
+          <a href="#" class="open-about active">About</a>
+        </div>
+
+        <div class="navbuttons">
+          <div class="signup">
+            <a href="#" id="openAuth"> Login / SignUp </a>
+          </div>
+          <button class="btn" id="logoutBtn">
+            <a href="#">Logout</a>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="about-page">
+      <!-- HERO SECTION -->
+
+      <div class="about-hero">
+        <!-- LEFT -->
+
+        <div class="about-left">
+          <p class="about-tag">ABOUT US</p>
+
+          <h1>
+            Brewing Moments,
+            <span>Creating Memories.</span>
+          </h1>
+
+          <p class="about-description">
+            At Awaken, we believe coffee is more than just a drink — it's a
+            moment of connection, comfort, and inspiration. Every cup we serve
+            is crafted with passion, premium ingredients, and a whole lot of
+            love.
+          </p>
+
+          <button class="about-btn">Our Story →</button>
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="about-right">
+          <img src="/About.png" alt="coffee" />
+        </div>
+      </div>
+
+      <!-- VALUES SECTION -->
+
+      <div class="values-section">
+        <p class="values-tag">OUR VALUES</p>
+
+        <h1>What Makes Us Special</h1>
+
+        <div class="values-grid">
+          <!-- CARD -->
+
+          <div class="value-card">
+            <i class="fa-solid fa-seedling"></i>
+
+            <h2>Premium Quality</h2>
+
+            <p>
+              We source the finest beans from around the world to ensure
+              exceptional taste.
+            </p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="value-card">
+            <i class="fa-solid fa-mug-hot"></i>
+
+            <h2>Crafted with Love</h2>
+
+            <p>
+              Every cup is handcrafted by our skilled baristas with care and
+              passion.
+            </p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="value-card">
+            <i class="fa-solid fa-leaf"></i>
+
+            <h2>Sustainable Choice</h2>
+
+            <p>We care for the planet as much as we care for our coffee.</p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="value-card">
+            <i class="fa-solid fa-users"></i>
+
+            <h2>Community First</h2>
+
+            <p>
+              We believe in building connections and creating memorable
+              experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- ========================= -->
+      <!-- OUR JOURNEY SECTION -->
+      <!-- ========================= -->
+
+      <div class="journey-section">
+        <div class="journey-left">
+          <img src="/journey.png" alt="coffee shop" />
+        </div>
+
+        <div class="journey-right">
+          <p class="journey-tag">OUR JOURNEY</p>
+
+          <h1>
+            From Passion To
+            <span>Perfection</span>
+          </h1>
+
+          <p>
+            What started as a small dream between coffee lovers has grown into
+            a space where people gather, connect, and create memories over
+            handcrafted coffee.
+          </p>
+
+          <p>
+            Every bean we brew is carefully selected to bring you the perfect
+            balance of aroma, flavor, and warmth. Our mission is simple —
+            serve happiness in every cup.
+          </p>
+
+          <button class="journey-btn">Explore More</button>
+        </div>
+      </div>
+
+      <!-- ========================= -->
+      <!-- TEAM SECTION -->
+      <!-- ========================= -->
+
+      <div class="team-section">
+        <p class="team-tag">OUR TEAM</p>
+
+        <h1>Meet Our Coffee Experts</h1>
+
+        <div class="team-grid">
+          <!-- MEMBER -->
+
+          <div class="team-card">
+            <img src="/person1.png" alt="" />
+
+            <h2>James Carter</h2>
+
+            <p>Head Barista</p>
+          </div>
+
+          <!-- MEMBER -->
+
+          <div class="team-card">
+            <img src="/person2.png" alt="" />
+
+            <h2>Radha</h2>
+
+            <p>Coffee Specialist</p>
+          </div>
+
+          <!-- MEMBER -->
+
+          <div class="team-card">
+            <img src="/person3.png" alt="" />
+
+            <h2>Daniel Smith</h2>
+
+            <p>Roasting Expert</p>
+          </div>
+        </div>
+      </div>
+      <!-- STATS -->
+
+      <div class="about-stats">
+        <div class="stat-box">
+          <i class="fa-solid fa-mug-hot"></i>
+
+          <h1>10+</h1>
+
+          <p>Years Of Experience</p>
+        </div>
+
+        <div class="stat-box">
+          <i class="fa-solid fa-shop"></i>
+
+          <h1>25+</h1>
+
+          <p>Cafes Worldwide</p>
+        </div>
+
+        <div class="stat-box">
+          <i class="fa-solid fa-fire"></i>
+
+          <h1>1M+</h1>
+
+          <p>Cups Served</p>
+        </div>
+
+        <div class="stat-box">
+          <i class="fa-regular fa-heart"></i>
+
+          <h1>50K+</h1>
+
+          <p>Happy Customers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- LOGIN / SIGNUP MODAL -->
+  <!-- ========================= -->
+
+  <div class="auth-modal" id="authModal">
+    <div class="auth-box">
+      <!-- CLOSE -->
+
+      <span class="close-btn" id="closeAuth"> &times; </span>
+
+      <!-- LEFT SIDE -->
+
+      <div class="auth-left">
+        <img src="/loginSignup.png" alt="coffee" />
+      </div>
+
+      <!-- RIGHT SIDE -->
+
+      <div class="auth-right">
+        <!-- TABS -->
+
+        <div class="auth-tabs">
+          <button id="loginTab" class="active">Login</button>
+
+          <button id="signupTab">Sign Up</button>
+        </div>
+
+        <!-- LOGIN -->
+
+        <div class="form-box active" id="loginForm">
+          <h2>Welcome Back <i class="fa-solid fa-mug-hot"></i></h2>
+
+          <p class="auth-text">Login to continue your coffee journey.</p>
+
+          <!-- LOGIN EMAIL -->
+
+          <input type="email" id="loginEmail" placeholder="Enter Email" />
+
+          <!-- LOGIN PASSWORD -->
+
+          <input type="password" id="loginPassword" placeholder="Enter Password" />
+
+          <!-- LOGIN BUTTON -->
+
+          <button class="auth-btn" id="loginBtn">Login</button>
+
+          <p class="switch-text">
+            Don’t have an account?
+
+            <span id="showSignup"> Sign Up </span>
+          </p>
+        </div>
+
+        <!-- SIGNUP -->
+
+        <div class="form-box" id="signupForm">
+          <h2>Create Account <i class="fa-solid fa-mug-hot"></i></h2>
+
+          <p class="auth-text">Join our coffee lovers community.</p>
+
+          <!-- SIGNUP NAME -->
+
+          <input type="text" id="signupName" placeholder="Full Name" />
+
+          <!-- SIGNUP EMAIL -->
+
+          <input type="email" id="signupEmail" placeholder="Enter Email" />
+
+          <!-- SIGNUP PASSWORD -->
+
+          <input type="password" id="signupPassword" placeholder="Create Password" />
+
+          <!-- SIGNUP BUTTON -->
+
+          <button class="auth-btn" id="signupBtn">Sign Up</button>
+
+          <p class="switch-text">
+            Already have an account?
+
+            <span id="showLogin"> Login </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- LOGIN / SIGNUP MODAL -->
+  <!-- ========================= -->
+
+  <section class="contact-page" id="contactPage">
+    <div class="contact-container">
+      <!-- LEFT -->
+
+      <div class="contact-left">
+        <p class="contact-tag">LET'S TALK</p>
+
+        <h1>
+          Want To Reserve
+          <span>A Table?</span>
+        </h1>
+
+        <p>
+          We'd love to hear from you. Fill out the form and reserve your
+          perfect coffee moment with us.
+        </p>
+
+        <img src="/contact.png" alt="coffee" />
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="contact-right">
+        <h2>Contact Us <i class="fa-solid fa-mug-hot"></i></h2>
+
+        <input type="text" placeholder="Full Name" />
+
+        <input type="email" placeholder="Email Address" />
+
+        <input type="number" placeholder="Phone Number" />
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button>Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- FOOTER -->
+  <!-- ========================= -->
+
+  <div class="section-7">
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- LEFT -->
+
+        <div class="footer-col logo-col">
+          <h2 class="logo">Awaken</h2>
+
+          <p class="tagline">good coffee, good times</p>
+
+          <h4>Follow us on</h4>
+
+          <div class="socials">
+            <span>f</span>
+
+            <span>t</span>
+
+            <span>i</span>
+
+            <span>in</span>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+
+        <div class="footer-col">
+          <h3>About</h3>
+          <p>Menu</p>
+          <p>Features</p>
+          <p>News & Blogs</p>
+          <p>Help & Support</p>
+        </div>
+
+        <!-- COMPANY -->
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <p>How we work</p>
+          <p>Terms of Service</p>
+          <p>Pricing</p>
+          <p>FAQ</p>
+        </div>
+
+        <!-- CONTACT -->
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>📍 10a, Avenue way, Lagos, Nigeria</p>
+          <p>📞 +123 456 789 100</p>
+
+          <p>✉️ awakencoffee@gmail.com</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- FUCKED UP -->
+
+  <!-- MAIN JS -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
